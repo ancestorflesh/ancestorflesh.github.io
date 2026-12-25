@@ -18,7 +18,6 @@
       overflow-x: hidden;
     }
 
-    /* Full-screen blurred background */
     .bg {
       position: fixed;
       inset: 0;
@@ -27,11 +26,11 @@
       background-position: center;
       background-repeat: no-repeat;
       filter: blur(8px);
-      transform: scale(1.08); /* Prevents soft white edges from the blur */
+      transform: scale(1.08); 
       z-index: -2;
     }
 
-    /* Subtle dark tint behind the center panel for contrast */
+
     .bg-overlay {
       position: fixed;
       inset: 0;
@@ -39,7 +38,7 @@
       z-index: -1;
     }
 
-    /* Centered full-height semi-transparent black menu */
+
     .menu {
       min-height: 100vh;
       width: min(90%, 460px);
@@ -129,7 +128,7 @@
     <p>Short description of your project goes here.</p>
 
     <div class="actions">
-      <!-- Replace the href with your ZIP file or GitHub Release download URL -->
+ 
       <a href="https://example.com/your-file.zip" class="btn download-btn" rel="noopener">
         Download ZIP
       </a>
