@@ -21,13 +21,26 @@
     .bg {
       position: fixed;
       inset: 0;
-      background-image: url("assets/1_stage.png");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
       filter: blur(8px);
       transform: scale(1.08);
       z-index: -2;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+    }
+
+    .bg.active {
+      opacity: 1;
+    }
+
+    #bg-stage-1 {
+      background-image: url("assets/1_stage.png");
+    }
+
+    #bg-stage-2 {
+      background-image: url("assets/2_stage.png");
     }
 
     .bg-overlay {
@@ -54,9 +67,11 @@
       gap: 1.5rem;
     }
 
-    h1 {
-      font-size: 2rem;
-      letter-spacing: 0.04em;
+    .logo {
+      max-width: 280px;
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     p {
@@ -118,11 +133,12 @@
   </style>
 </head>
 <body>
-  <div class="bg" aria-hidden="true"></div>
+  <div id="bg-stage-1" class="bg" aria-hidden="true"></div>
+  <div id="bg-stage-2" class="bg" aria-hidden="true"></div>
   <div class="bg-overlay" aria-hidden="true"></div>
 
   <main class="menu">
-    <h1>Panacea: BLOOD MESSIAH</h1>
+    <img src="assets/panacea.png" alt="Panacea: BLOOD MESSIAH" class="logo">
     <p>Heavily stylized Beat-em-up roguelike built on Minecraft and Neoforge.</p>
 
     <div class="actions">
@@ -139,6 +155,24 @@
   </main>
 
   <script>
+    const bgLayers = [
+      document.getElementById('bg-stage-1'),
+      document.getElementById('bg-stage-2')
+    ];
+
+    let currentBgIndex = Math.floor(Math.random() * bgLayers.length);
+    bgLayers[currentBgIndex].classList.add('active');
+
+    setInterval(() => {
+      let nextBgIndex = Math.floor(Math.random() * bgLayers.length);
+      if (nextBgIndex === currentBgIndex) {
+        nextBgIndex = (currentBgIndex + 1) % bgLayers.length;
+      }
+      bgLayers[currentBgIndex].classList.remove('active');
+      bgLayers[nextBgIndex].classList.add('active');
+      currentBgIndex = nextBgIndex;
+    }, 30000);
+
     const musicBtn = document.getElementById('music-toggle');
     const bgMusic = document.getElementById('bg-music');
 
