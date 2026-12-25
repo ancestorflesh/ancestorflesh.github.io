@@ -3,48 +3,168 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Project</title>
+  <title>ancestorflesh</title>
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #f4f4f9;
-      color: #333;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
+    * {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
     }
-    .card {
-      background: white;
-      padding: 2.5rem;
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #f2f2f2;
+      overflow-x: hidden;
+    }
+
+    /* Full-screen blurred background */
+    .bg {
+      position: fixed;
+      inset: 0;
+      background-image: url("https://raw.githubusercontent.com/ancestorflesh/ancestorflesh.github.io/main/assets/1_stage.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: blur(8px);
+      transform: scale(1.08); /* Prevents soft white edges from the blur */
+      z-index: -2;
+    }
+
+    /* Subtle dark tint behind the center panel for contrast */
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.25);
+      z-index: -1;
+    }
+
+    /* Centered full-height semi-transparent black menu */
+    .menu {
+      min-height: 100vh;
+      width: min(90%, 460px);
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      max-width: 420px;
-      width: 90%;
+      gap: 1.5rem;
     }
-    h1 { margin-top: 0; }
-    p { color: #666; line-height: 1.5; margin-bottom: 1.5rem; }
-    .download-btn {
+
+    h1 {
+      font-size: 2rem;
+      letter-spacing: 0.04em;
+    }
+
+    p {
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.5;
+      max-width: 34ch;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      width: 100%;
+      max-width: 260px;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
       display: inline-block;
-      background-color: #0969da;
-      color: white;
-      padding: 12px 24px;
-      text-decoration: none;
-      border-radius: 6px;
+      width: 100%;
+      padding: 0.85rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
       font-weight: 600;
-      transition: background-color 0.2s;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s, transform 0.1s;
     }
-    .download-btn:hover { background-color: #0550ae; }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .download-btn {
+      background-color: #ffffff;
+      color: #111111;
+      border: 1px solid #ffffff;
+    }
+
+    .download-btn:hover {
+      background-color: #e4e4e4;
+    }
+
+    .music-btn {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #f2f2f2;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .music-btn:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .music-btn.playing {
+      border-color: rgba(255, 255, 255, 0.75);
+      background-color: rgba(255, 255, 255, 0.22);
+    }
   </style>
 </head>
 <body>
-  <div class="card">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <main class="menu">
     <h1>Project Title</h1>
-    <p>A brief description of what your project does and why people should download it.</p>
-    <!-- Replace the href below with your actual file path or release URL -->
-    <a href="your-file.zip" class="download-btn" download>Download ZIP</a>
-  </div>
+    <p>Short description of your project goes here.</p>
+
+    <div class="actions">
+      <!-- Replace the href with your ZIP file or GitHub Release download URL -->
+      <a href="https://example.com/your-file.zip" class="btn download-btn" rel="noopener">
+        Download ZIP
+      </a>
+
+      <button id="music-toggle" class="btn music-btn" type="button" aria-pressed="false">
+        Music: Off
+      </button>
+    </div>
+
+    <audio id="bg-music" loop preload="metadata">
+      <source src="https://raw.githubusercontent.com/ancestorflesh/ancestorflesh.github.io/main/assets/stage_2.mp3" type="audio/mpeg">
+    </audio>
+  </main>
+
+  <script>
+    const musicBtn = document.getElementById('music-toggle');
+    const bgMusic = document.getElementById('bg-music');
+
+    musicBtn.addEventListener('click', async () => {
+      if (bgMusic.paused) {
+        try {
+          await bgMusic.play();
+          musicBtn.textContent = 'Music: On';
+          musicBtn.setAttribute('aria-pressed', 'true');
+          musicBtn.classList.add('playing');
+        } catch (err) {
+          console.error('Could not play audio:', err);
+        }
+      } else {
+        bgMusic.pause();
+        musicBtn.textContent = 'Music: Off';
+        musicBtn.setAttribute('aria-pressed', 'false');
+        musicBtn.classList.remove('playing');
+      }
+    });
+  </script>
 </body>
 </html>
