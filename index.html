@@ -130,6 +130,72 @@
       border-color: rgba(255, 255, 255, 0.75);
       background-color: rgba(255, 255, 255, 0.22);
     }
+
+    .social-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.25rem;
+    }
+
+    .hover-label {
+      min-height: 1.2em;
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background-color: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background-color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+
+    .icon-btn:hover,
+    .icon-btn:focus-visible {
+      background-color: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.75);
+      outline: none;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .icon-btn img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .icon-btn .img-hover {
+      display: none;
+    }
+
+    .icon-btn:hover .img-default,
+    .icon-btn:focus-visible .img-default {
+      display: none;
+    }
+
+    .icon-btn:hover .img-hover,
+    .icon-btn:focus-visible .img-hover {
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -149,6 +215,26 @@
       <button id="music-toggle" class="btn music-btn" type="button" aria-pressed="false">
         OFF
       </button>
+
+      <div class="social-wrap">
+        <div id="hover-label" class="hover-label" aria-live="polite"></div>
+        <div class="social-row">
+          <a href="https://www.youtube.com/channel/UCGNGHjhYmvGnRA9sOHJisBw/" class="icon-btn" data-label="my youtube channel" aria-label="my youtube channel" target="_blank" rel="noopener">
+            <img src="assets/youtube.png" alt="" class="img-default">
+            <img src="assets/youtube_hovered.png" alt="" class="img-hover">
+          </a>
+
+          <a href="https://www.curseforge.com/minecraft/modpacks/endurance-panacea/files/7255539" class="icon-btn" data-label="play Panacea 1 Classic" aria-label="play Panacea 1 Classic" target="_blank" rel="noopener">
+            <img src="assets/p1.png" alt="" class="img-default">
+            <img src="assets/p1_hovered.png" alt="" class="img-hover">
+          </a>
+
+          <a href="https://discord.gg/q95gUSYcMy" class="icon-btn" data-label="join my disc" aria-label="join my disc" target="_blank" rel="noopener">
+            <img src="assets/discord.png" alt="" class="img-default">
+            <img src="assets/discord_hovered.png" alt="" class="img-hover">
+          </a>
+        </div>
+      </div>
     </div>
 
     <audio id="bg-music" loop preload="auto"></audio>
@@ -212,6 +298,25 @@
         musicBtn.classList.remove('playing');
         console.error('Could not play audio:', err);
       }
+    });
+
+    const hoverLabel = document.getElementById('hover-label');
+    const iconBtns = document.querySelectorAll('.icon-btn');
+
+    iconBtns.forEach((btn) => {
+      const text = btn.dataset.label || '';
+      btn.addEventListener('mouseenter', () => {
+        hoverLabel.textContent = text;
+      });
+      btn.addEventListener('focus', () => {
+        hoverLabel.textContent = text;
+      });
+      btn.addEventListener('mouseleave', () => {
+        if (hoverLabel.textContent === text) hoverLabel.textContent = '';
+      });
+      btn.addEventListener('blur', () => {
+        if (hoverLabel.textContent === text) hoverLabel.textContent = '';
+      });
     });
   </script>
 </body>
