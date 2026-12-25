@@ -131,37 +131,52 @@
       </a>
 
       <button id="music-toggle" class="btn music-btn" type="button" aria-pressed="false">
-        Music: Off
+        OFF
       </button>
     </div>
 
-    <audio id="bg-music" loop preload="auto" src="assets/stage_2.mp3"></audio>
+    <audio id="bg-music" loop preload="auto"></audio>
   </main>
 
   <script>
     const musicBtn = document.getElementById('music-toggle');
     const bgMusic = document.getElementById('bg-music');
 
-    bgMusic.addEventListener('error', () => {
-      musicBtn.textContent = 'Music: Unavailable';
-    });
+    const tracks = [
+      { label: 'OFF', src: null },
+      { label: 'Stage 2', src: 'stage_2.ogg' },
+      { label: 'Desert Machine', src: 'desert_machine.ogg' }
+    ];
+
+    let currentIndex = 0;
 
     musicBtn.addEventListener('click', async () => {
-      if (bgMusic.paused) {
-        try {
-          await bgMusic.play();
-          musicBtn.textContent = 'Music: On';
-          musicBtn.setAttribute('aria-pressed', 'true');
-          musicBtn.classList.add('playing');
-        } catch (err) {
-          musicBtn.textContent = 'Music: Blocked/Error';
-          console.error('Could not play audio:', err);
-        }
-      } else {
+      currentIndex = (currentIndex + 1) % tracks.length;
+      const track = tracks[currentIndex];
+
+      if (!track.src) {
         bgMusic.pause();
-        musicBtn.textContent = 'Music: Off';
+        bgMusic.removeAttribute('src');
+        bgMusic.load();
+        musicBtn.textContent = track.label;
         musicBtn.setAttribute('aria-pressed', 'false');
         musicBtn.classList.remove('playing');
+        return;
+      }
+
+      bgMusic.src = track.src;
+      bgMusic.load();
+
+      try {
+        await bgMusic.play();
+        musicBtn.textContent = track.label;
+        musicBtn.setAttribute('aria-pressed', 'true');
+        musicBtn.classList.add('playing');
+      } catch (err) {
+        musicBtn.textContent = `${track.label} (Error)`;
+        musicBtn.setAttribute('aria-pressed', 'false');
+        musicBtn.classList.remove('playing');
+        console.error('Could not play audio:', err);
       }
     });
   </script>
