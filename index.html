@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ancestorflesh</title>
+  <title>Panacea: BLOOD MESSIAH</title>
   <style>
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -21,15 +21,14 @@
     .bg {
       position: fixed;
       inset: 0;
-      background-image: url("https://raw.githubusercontent.com/ancestorflesh/ancestorflesh.github.io/main/assets/1_stage.png");
+      background-image: url("assets/1_stage.png");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
       filter: blur(8px);
-      transform: scale(1.08); 
+      transform: scale(1.08);
       z-index: -2;
     }
-
 
     .bg-overlay {
       position: fixed;
@@ -37,7 +36,6 @@
       background: rgba(0, 0, 0, 0.25);
       z-index: -1;
     }
-
 
     .menu {
       min-height: 100vh;
@@ -80,7 +78,7 @@
       display: inline-block;
       width: 100%;
       padding: 0.85rem 1.25rem;
-      border-radius: 8px;
+      border-radius: 0;
       font-size: 0.95rem;
       font-weight: 600;
       text-align: center;
@@ -124,12 +122,11 @@
   <div class="bg-overlay" aria-hidden="true"></div>
 
   <main class="menu">
-    <h1>Project Title</h1>
-    <p>Short description of your project goes here.</p>
+    <h1>Panacea: BLOOD MESSIAH</h1>
+    <p>Heavily stylized Beat-em-up roguelike built on Minecraft and Neoforge.</p>
 
     <div class="actions">
- 
-      <a href="https://example.com/your-file.zip" class="btn download-btn" rel="noopener">
+      <a href="https://github.com/ancestorflesh/ancestorflesh.github.io/releases/download/v0.0.1-beta/Panacea.-.Blood.Messiah.zip" class="btn download-btn" rel="noopener">
         Download ZIP
       </a>
 
@@ -138,14 +135,16 @@
       </button>
     </div>
 
-    <audio id="bg-music" loop preload="metadata">
-      <source src="https://raw.githubusercontent.com/ancestorflesh/ancestorflesh.github.io/main/assets/stage_2.mp3" type="audio/mpeg">
-    </audio>
+    <audio id="bg-music" loop preload="auto" src="assets/stage_2.mp3"></audio>
   </main>
 
   <script>
     const musicBtn = document.getElementById('music-toggle');
     const bgMusic = document.getElementById('bg-music');
+
+    bgMusic.addEventListener('error', () => {
+      musicBtn.textContent = 'Music: Unavailable';
+    });
 
     musicBtn.addEventListener('click', async () => {
       if (bgMusic.paused) {
@@ -155,6 +154,7 @@
           musicBtn.setAttribute('aria-pressed', 'true');
           musicBtn.classList.add('playing');
         } catch (err) {
+          musicBtn.textContent = 'Music: Blocked/Error';
           console.error('Could not play audio:', err);
         }
       } else {
