@@ -291,13 +291,17 @@
       try {
         await bgMusic.play();
         musicSelect.classList.add('playing');
-      } catch (err) {
+    } catch (err) {
+        const mediaErr = bgMusic.error;
+        console.error('Could not play audio:', {
+          src,
+          errorName: err?.name,
+          errorMessage: err?.message,
+          mediaErrorCode: mediaErr?.code
+        });
         musicSelect.classList.remove('playing');
         musicSelect.value = '';
-        console.error('Could not play audio:', err);
       }
-    });
-
     const hoverLabel = document.getElementById('hover-label');
     const iconBtns = document.querySelectorAll('.icon-btn');
 
