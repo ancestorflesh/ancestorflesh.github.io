@@ -222,12 +222,13 @@
         Modrinth Page
       </a>
 
-  <select id="music-select" class="btn music-select" aria-label="Select OST Track">
+      <select id="music-select" class="btn music-select" aria-label="Select OST Track">
         <option value="">Listen to Panacea OST</option>
         <option value="stage_2.ogg">Stage 2</option>
         <option value="desert_machine.ogg">Desert Machine</option>
-        <option value="dendrophobia.mp3">Dendrophobia</option>
+        <option value="assets/Dendrophobia.mp3">Dendrophobia</option>
       </select>
+
       <div class="social-wrap">
         <div id="hover-label" class="hover-label" aria-live="polite"></div>
         <div class="social-row">
@@ -291,7 +292,7 @@
       try {
         await bgMusic.play();
         musicSelect.classList.add('playing');
-    } catch (err) {
+      } catch (err) {
         const mediaErr = bgMusic.error;
         console.error('Could not play audio:', {
           src,
@@ -302,6 +303,8 @@
         musicSelect.classList.remove('playing');
         musicSelect.value = '';
       }
+    });
+
     const hoverLabel = document.getElementById('hover-label');
     const iconBtns = document.querySelectorAll('.icon-btn');
 
