@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Panacea: BLOOD MESSIAH</title>
+
+  <meta property="og:title" content="Panacea: BLOOD MESSIAH">
+  <meta property="og:description" content="A visually distinct, retro-styled beat-em-up using Minecraft as a game engine. Kill hordes of enemies and obtain powerful abilities as Mira, The Veiled">
+  <meta property="og:image" content="https://ancestorflesh.github.io/assets/panacea.png">
+  <meta property="og:url" content="https://ancestorflesh.github.io/">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#8a0303">
+  <meta name="twitter:card" content="summary">
+
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -255,74 +264,4 @@
 
   <script>
     const bgLayers = [
-      document.getElementById('bg-stage-1'),
-      document.getElementById('bg-stage-2')
-    ];
-
-    let currentBgIndex = Math.floor(Math.random() * bgLayers.length);
-    bgLayers[currentBgIndex].classList.add('active');
-
-    setInterval(() => {
-      let nextBgIndex = Math.floor(Math.random() * bgLayers.length);
-      if (nextBgIndex === currentBgIndex) {
-        nextBgIndex = (currentBgIndex + 1) % bgLayers.length;
-      }
-      bgLayers[currentBgIndex].classList.remove('active');
-      bgLayers[nextBgIndex].classList.add('active');
-      currentBgIndex = nextBgIndex;
-    }, 30000);
-
-    const musicSelect = document.getElementById('music-select');
-    const bgMusic = document.getElementById('bg-music');
-
-    musicSelect.addEventListener('change', async () => {
-      const src = musicSelect.value;
-
-      if (!src) {
-        bgMusic.pause();
-        bgMusic.removeAttribute('src');
-        bgMusic.load();
-        musicSelect.classList.remove('playing');
-        return;
-      }
-
-      bgMusic.src = src;
-      bgMusic.load();
-
-      try {
-        await bgMusic.play();
-        musicSelect.classList.add('playing');
-      } catch (err) {
-        const mediaErr = bgMusic.error;
-        console.error('Could not play audio:', {
-          src,
-          errorName: err?.name,
-          errorMessage: err?.message,
-          mediaErrorCode: mediaErr?.code
-        });
-        musicSelect.classList.remove('playing');
-        musicSelect.value = '';
-      }
-    });
-
-    const hoverLabel = document.getElementById('hover-label');
-    const iconBtns = document.querySelectorAll('.icon-btn');
-
-    iconBtns.forEach((btn) => {
-      const text = btn.dataset.label || '';
-      btn.addEventListener('mouseenter', () => {
-        hoverLabel.textContent = text;
-      });
-      btn.addEventListener('focus', () => {
-        hoverLabel.textContent = text;
-      });
-      btn.addEventListener('mouseleave', () => {
-        if (hoverLabel.textContent === text) hoverLabel.textContent = '';
-      });
-      btn.addEventListener('blur', () => {
-        if (hoverLabel.textContent === text) hoverLabel.textContent = '';
-      });
-    });
-  </script>
-</body>
-</html>
+      document.getElementById('bg-stage-1
