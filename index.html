@@ -116,19 +116,29 @@
       background-color: #e4e4e4;
     }
 
-    .music-btn {
+    .music-select {
+      font-family: inherit;
       background-color: rgba(255, 255, 255, 0.08);
       color: #f2f2f2;
       border: 1px solid rgba(255, 255, 255, 0.3);
+      text-align-last: center;
+      outline: none;
     }
 
-    .music-btn:hover {
+    .music-select:hover,
+    .music-select:focus-visible {
       background-color: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.75);
     }
 
-    .music-btn.playing {
+    .music-select.playing {
       border-color: rgba(255, 255, 255, 0.75);
       background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .music-select option {
+      background-color: #111111;
+      color: #f2f2f2;
     }
 
     .social-wrap {
@@ -208,13 +218,15 @@
     <p>Heavily stylized Beat-em-up roguelike built on Minecraft and Neoforge.</p>
 
     <div class="actions">
-      <a href="https://github.com/ancestorflesh/ancestorflesh.github.io/releases/download/v0.0.1-beta/Panacea.-.Blood.Messiah.zip" class="btn download-btn" rel="noopener">
-        Download Modpack
+      <a href="https://modrinth.com/modpack/panacea-blood-messiah" class="btn download-btn" target="_blank" rel="noopener">
+        Modrinth Page
       </a>
 
-      <button id="music-toggle" class="btn music-btn" type="button" aria-pressed="false">
-        OFF
-      </button>
+      <select id="music-select" class="btn music-select" aria-label="Select OST Track">
+        <option value="">OST: OFF</option>
+        <option value="stage_2.ogg">Stage 2</option>
+        <option value="desert_machine.ogg">Desert Machine</option>
+      </select>
 
       <div class="social-wrap">
         <div id="hover-label" class="hover-label" aria-live="polite"></div>
@@ -259,43 +271,29 @@
       currentBgIndex = nextBgIndex;
     }, 30000);
 
-    const musicBtn = document.getElementById('music-toggle');
+    const musicSelect = document.getElementById('music-select');
     const bgMusic = document.getElementById('bg-music');
 
-    const tracks = [
-      { label: 'OFF', src: null },
-      { label: 'Stage 2', src: 'stage_2.ogg' },
-      { label: 'Desert Machine', src: 'desert_machine.ogg' }
-    ];
+    musicSelect.addEventListener('change', async () => {
+      const src = musicSelect.value;
 
-    let currentIndex = 0;
-
-    musicBtn.addEventListener('click', async () => {
-      currentIndex = (currentIndex + 1) % tracks.length;
-      const track = tracks[currentIndex];
-
-      if (!track.src) {
+      if (!src) {
         bgMusic.pause();
         bgMusic.removeAttribute('src');
         bgMusic.load();
-        musicBtn.textContent = track.label;
-        musicBtn.setAttribute('aria-pressed', 'false');
-        musicBtn.classList.remove('playing');
+        musicSelect.classList.remove('playing');
         return;
       }
 
-      bgMusic.src = track.src;
+      bgMusic.src = src;
       bgMusic.load();
 
       try {
         await bgMusic.play();
-        musicBtn.textContent = track.label;
-        musicBtn.setAttribute('aria-pressed', 'true');
-        musicBtn.classList.add('playing');
+        musicSelect.classList.add('playing');
       } catch (err) {
-        musicBtn.textContent = `${track.label} (Error)`;
-        musicBtn.setAttribute('aria-pressed', 'false');
-        musicBtn.classList.remove('playing');
+        musicSelect.classList.remove('playing');
+        musicSelect.value = '';
         console.error('Could not play audio:', err);
       }
     });
